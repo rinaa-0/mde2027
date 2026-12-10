@@ -29,6 +29,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    scroll-padding-top: 110px;
 }
 
 body {
@@ -152,55 +153,67 @@ Site Wrapper & Deep Ocean Background Layer
 }
 
 .orb-01 {
-    width: 520px;
-    height: 420px;
+    width: 540px;
+    height: 440px;
     top: -80px;
     right: -80px;
-    background: radial-gradient(circle, rgba(28, 125, 255, 0.38) 0%, rgba(10, 29, 74, 0) 70%);
+    background:
+        radial-gradient(circle at 35% 40%, rgba(28, 187, 255, 0.42) 0%, rgba(10, 29, 74, 0) 65%),
+        radial-gradient(circle at 70% 65%, rgba(255, 53, 144, 0.28) 0%, rgba(10, 29, 74, 0) 70%);
 }
 
 .orb-02 {
-    width: 560px;
-    height: 460px;
+    width: 580px;
+    height: 480px;
     top: 620px;
     left: -120px;
-    background: radial-gradient(circle, rgba(22, 110, 240, 0.38) 0%, rgba(10, 29, 74, 0) 72%);
+    background:
+        radial-gradient(circle at 60% 35%, rgba(255, 53, 144, 0.36) 0%, rgba(10, 29, 74, 0) 65%),
+        radial-gradient(circle at 30% 70%, rgba(28, 187, 255, 0.38) 0%, rgba(10, 29, 74, 0) 72%);
     animation-delay: -4s;
 }
 
 .orb-03 {
-    width: 540px;
-    height: 440px;
+    width: 550px;
+    height: 450px;
     top: 1850px;
     left: -100px;
-    background: radial-gradient(circle, rgba(24, 118, 255, 0.6) 0%, rgba(10, 29, 74, 0) 72%);
+    background:
+        radial-gradient(circle at 45% 45%, rgba(28, 187, 255, 0.52) 0%, rgba(10, 29, 74, 0) 68%),
+        radial-gradient(circle at 75% 30%, rgba(255, 70, 160, 0.24) 0%, rgba(10, 29, 74, 0) 70%);
     animation-delay: -7s;
 }
 
 .orb-04 {
-    width: 580px;
-    height: 480px;
+    width: 620px;
+    height: 520px;
     top: 2460px;
     right: -110px;
-    background: radial-gradient(circle, rgba(28, 128, 255, 0.65) 0%, rgba(65, 45, 160, 0.14) 48%, rgba(5, 16, 41, 0) 74%);
+    background:
+        radial-gradient(circle at 35% 45%, rgba(255, 53, 144, 0.42) 0%, rgba(5, 16, 41, 0) 66%),
+        radial-gradient(circle at 68% 60%, rgba(28, 187, 255, 0.45) 0%, rgba(5, 16, 41, 0) 72%);
     animation-delay: -2s;
 }
 
 .orb-05 {
-    width: 460px;
-    height: 400px;
+    width: 480px;
+    height: 420px;
     top: 3180px;
     left: -110px;
-    background: radial-gradient(circle, rgba(22, 108, 245, 0.48) 0%, rgba(5, 16, 41, 0) 72%);
+    background:
+        radial-gradient(circle at 50% 35%, rgba(28, 187, 255, 0.44) 0%, rgba(5, 16, 41, 0) 66%),
+        radial-gradient(circle at 40% 75%, rgba(255, 53, 144, 0.30) 0%, rgba(5, 16, 41, 0) 72%);
     animation-delay: -9s;
 }
 
 .orb-06 {
-    width: 440px;
-    height: 380px;
+    width: 480px;
+    height: 420px;
     bottom: 140px;
     right: -80px;
-    background: radial-gradient(circle, rgba(24, 115, 250, 0.4) 0%, rgba(5, 16, 41, 0) 72%);
+    background:
+        radial-gradient(circle at 60% 45%, rgba(255, 65, 155, 0.36) 0%, rgba(5, 16, 41, 0) 66%),
+        radial-gradient(circle at 30% 60%, rgba(28, 187, 255, 0.38) 0%, rgba(5, 16, 41, 0) 72%);
     animation-delay: -5s;
 }
 
@@ -430,9 +443,15 @@ Common Components (Headings, Glass Panels, Buttons)
     font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.18em;
-    color: var(--color-pink-heading);
+    /* color: var(--color-pink-heading); */
+    color: #ff8ac3;
     text-transform: uppercase;
     line-height: 1.4;
+    text-shadow:
+        0 0 8px rgba(255, 110, 180, 0.95),
+        0 0 18px rgba(255, 53, 144, 0.8),
+        0 0 36px rgba(255, 53, 144, 0.55),
+        0 0 60px rgba(255, 20, 130, 0.35);
 }
 
 .section-title-ja {
@@ -703,7 +722,7 @@ Header
     font-size: clamp(3.5rem, 11.2vw, 9.8rem);
     letter-spacing: 0.08em;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
     white-space: nowrap;
     padding-right: 0.3em;
 }
@@ -855,22 +874,24 @@ THEME 2027 Section
     position: relative;
 }
 
-/* 『Ocean』背後の深海発光オーブ */
+/* 『Ocean』背後の深海発光オーブ（海面光＋紫ピンクの余韻） */
 .theme-glow {
     position: absolute;
     top: 46%;
     left: 50%;
-    width: 680px;
-    height: 640px;
+    width: 980px;
+    height: 980px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: radial-gradient(circle,
-            rgba(22, 130, 255, 0.52) 0%,
-            rgba(38, 108, 245, 0.42) 28%,
-            rgba(130, 62, 195, 0.28) 50%,
-            rgba(195, 58, 165, 0.14) 64%,
+            rgba(255, 255, 255, 0.78) 0%,
+            rgba(185, 248, 255, 0.58) 12%,
+            rgba(65, 210, 245, 0.42) 26%,
+            rgba(38, 108, 245, 0.34) 42%,
+            rgba(130, 62, 195, 0.24) 56%,
+            rgba(195, 58, 165, 0.12) 66%,
             rgba(3, 11, 30, 0) 76%);
-    filter: blur(55px);
+    filter: blur(28px);
     pointer-events: none;
     z-index: -1;
 }
@@ -882,6 +903,11 @@ THEME 2027 Section
     letter-spacing: 0.16em;
     color: var(--color-white);
     margin-bottom: 18px;
+    text-shadow:
+        0 0 8px rgba(255, 110, 180, 0.95),
+        0 0 18px rgba(255, 53, 144, 0.8),
+        0 0 36px rgba(255, 53, 144, 0.55),
+        0 0 60px rgba(255, 20, 130, 0.35);
 }
 
 .theme-word {
@@ -891,6 +917,9 @@ THEME 2027 Section
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-shadow:
+        0 2px 18px rgba(5, 18, 48, 0.75),
+        0 0 32px rgba(10, 35, 85, 0.55);
 }
 
 .theme-bracket {
@@ -913,6 +942,7 @@ THEME 2027 Section
     font-size: 0.9375rem;
     line-height: 2.15;
     color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 2px 12px rgba(5, 16, 41, 0.85);
 }
 
 /* ==========================================================================
@@ -1068,7 +1098,7 @@ INFORMATION Section
 ========================================================================== */
 .info-section {
     position: relative;
-    padding: 110px 0 120px;
+    padding-bottom: 120px;
 }
 
 .info-header {
@@ -1312,7 +1342,7 @@ Footer
 .site-footer {
     position: relative;
     z-index: 2;
-    padding: 20px 0 64px;
+    padding: 120px 0 64px;
 }
 
 .footer-inner {
