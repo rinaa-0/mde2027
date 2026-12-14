@@ -18,40 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 toggleBtn.setAttribute('aria-expanded', 'false');
             });
         });
-
-        // 4. シャープな気泡リングのカーソル追従
-        const cursorGlow = document.querySelector('.cursor-glow');
-        if (cursorGlow && window.matchMedia('(hover: hover)').matches) {
-            let mouseX = -999;
-            let mouseY = -999;
-            let currentX = -999;
-            let currentY = -999;
-
-            window.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX - 9; // 幅18pxの半分を引いてカーソル先端に中心合わせ
-                mouseY = e.clientY - 9;
-            }, { passive: true });
-
-            // リンクやボタンにカーソルが乗ったときの反応
-            const interactiveEls = document.querySelectorAll('a, button');
-            interactiveEls.forEach((el) => {
-                el.addEventListener('mouseenter', () => cursorGlow.classList.add('is-hover'));
-                el.addEventListener('mouseleave', () => cursorGlow.classList.remove('is-hover'));
-            });
-
-            const animateGlow = () => {
-                // 少しだけ水中の粘性を感じる滑らかな追従（数値を上げるとよりキビキビ動く）
-                currentX += (mouseX - currentX) * 0.18;
-                currentY += (mouseY - currentY) * 0.18;
-                cursorGlow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-                requestAnimationFrame(animateGlow);
-            };
-            animateGlow();
-        }
     }
 
-    // 2. スクロール連動の出現アニメーション（Scroll Reveal）
-    const revealTargets = document.querySelectorAll('.reveal-up');
+    // 2. スクロール連動の出現アニメーション（負荷分散版）
+    const revealTargets = document.querySelectorAll('.reveal-up, .genre-tags');
     if (revealTargets.length) {
         const observer = new IntersectionObserver(
             (entries, obs) => {
@@ -64,8 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             {
                 root: null,
-                rootMargin: '0px 0px -10% 0px',
-                threshold: 0.08
+                rootMargin: '0px 0px -18% 0px',
+                threshold: 0.12
             }
         );
 
@@ -77,19 +47,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bubbles.length) {
         const bubbleData = Array.from(bubbles).map((el) => {
             const size = el.offsetWidth || 60;
-            // 大きい丸ほど手前（係数大）、小さい丸ほど奥（係数小）
             const speed = size >= 110 ? -0.18 : size >= 60 ? -0.11 : -0.05;
             return { el, speed };
         });
 
         let ticking = false;
+        let lastScrollY = -1;
 
         const updateParallax = () => {
             const scrollY = window.scrollY;
-            bubbleData.forEach(({ el, speed }) => {
-                const offset = Math.round(scrollY * speed * 10) / 10;
-                el.style.setProperty('--parallax-y', `${offset}px`);
-            });
+            if (scrollY !== lastScrollY) {
+                lastScrollY = scrollY;
+                for (let i = 0; i < bubbleData.length; i++) {
+                    const { el, speed } = bubbleData[i];
+                    const offset = Math.round(scrollY * speed);
+                    el.style.setProperty('--parallax-y', `${offset}px`);
+                }
+            }
             ticking = false;
         };
 
@@ -105,5 +79,52 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         updateParallax();
+    }
+
+    // 4. カーソル追従（静止時は自動停止）
+    const cursorGlow = document.querySelector('.cursor-glow');
+    if (cursorGlow && window.matchMedia('(hover: hover)').matches) {
+        let mouseX = -999;
+        let mouseY = -999;
+        let currentX = -999;
+        let currentY = -999;
+        let isAnimating = false;
+
+        const animateGlow = () => {
+            const dx = mouseX - currentX;
+            const dy = mouseY - currentY;
+
+            if (Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2) {
+                currentX = mouseX;
+                currentY = mouseY;
+                cursorGlow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+                isAnimating = false;
+                return;
+            }
+
+            currentX += dx * 0.18;
+            currentY += dy * 0.18;
+            cursorGlow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+            requestAnimationFrame(animateGlow);
+        };
+
+        window.addEventListener(
+            'mousemove',
+            (e) => {
+                mouseX = e.clientX - 9;
+                mouseY = e.clientY - 9;
+                if (!isAnimating) {
+                    isAnimating = true;
+                    requestAnimationFrame(animateGlow);
+                }
+            },
+            { passive: true }
+        );
+
+        const interactiveEls = document.querySelectorAll('a, button');
+        interactiveEls.forEach((el) => {
+            el.addEventListener('mouseenter', () => cursorGlow.classList.add('is-hover'));
+            el.addEventListener('mouseleave', () => cursorGlow.classList.remove('is-hover'));
+        });
     }
 });
