@@ -1054,7 +1054,6 @@ GALLERY & ARCHIVE Sections
     object-fit: cover;
 }
 
-/* GALLERY：2枚重ねレイアウト */
 .gallery-media {
     position: relative;
     width: 100%;
@@ -1063,27 +1062,8 @@ GALLERY & ARCHIVE Sections
 }
 
 .photo-main {
-    width: 72%;
-    aspect-ratio: 4 / 3;
-}
-
-.photo-sub {
-    width: 52%;
-    aspect-ratio: 4 / 3;
-    margin-left: auto;
-    margin-top: -15%;
-    position: relative;
-    z-index: 2;
-}
-
-/* GALLERY：1枚構成に切り替わった場合（.gallery-media.is-single） */
-.gallery-media.is-single .photo-main {
     width: 100%;
-    aspect-ratio: 16 / 10;
-}
-
-.gallery-media.is-single .photo-sub {
-    display: none;
+    aspect-ratio: 4 / 3;
 }
 
 .archive-media {
