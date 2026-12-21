@@ -595,17 +595,16 @@ Header
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 16px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    padding: 6px 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
     box-shadow: 0 0 24px rgba(180, 225, 255, 0.45);
+    border: solid 1px #ffffff;
+    aspect-ratio: 1 / 1;
 }
 
 .hiu-logo-badge img {
-    height: 22px;
+    height: 34px;
     width: auto;
     object-fit: contain;
 }
