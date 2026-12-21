@@ -475,7 +475,7 @@ Header
     left: 0;
     z-index: 30;
     width: 100%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.16); */
 }
 
 .site-header::before {
@@ -483,8 +483,8 @@ Header
     position: absolute;
     inset: 0;
     background: rgba(3, 11, 30, 0.65);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
     z-index: -1;
 }
 
@@ -500,7 +500,7 @@ Header
 .header-logo {
     display: inline-flex;
     align-items: center;
-    margin: 1rem 0;
+    margin: 0;
 }
 
 .header-logo img {
