@@ -500,11 +500,12 @@ Header
 .header-logo {
     display: inline-flex;
     align-items: center;
+    margin: 1rem 0;
 }
 
 .header-logo img {
-    height: 44px;
-    width: auto;
+    height: auto;
+    width: 200px;
     object-fit: contain;
 }
 
@@ -1385,11 +1386,11 @@ Footer
 }
 
 .footer-logo {
-    margin-bottom: 40px;
+    margin: 0 auto 40px;
 }
 
 .footer-logo img {
-    height: 92px;
+    height: 80px;
     width: auto;
     object-fit: contain;
 }
