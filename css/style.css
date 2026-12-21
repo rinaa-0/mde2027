@@ -852,15 +852,16 @@ ABOUT US Section
     opacity: 0;
     transform: translateY(18px) scale(0.95);
     transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease;
+    will-change: transform, opacity;
 }
 
 .genre-tags.is-visible .genre-tag {
     opacity: 1;
     transform: translateY(0) scale(1);
+    transition-delay: calc(var(--i, 0) * 0.1s);
 }
 
 .genre-tags.is-visible .genre-tag:nth-child(1) {
@@ -893,10 +894,10 @@ ABOUT US Section
 
 .genre-tags.is-visible .genre-tag:hover {
     transition-delay: 0s;
-    transition-duration: 0.35s;
+    transition-delay: 0s;
+    transition-duration: 0.2s;
     transform: translateY(-3px) scale(1.04);
     background-color: #FFFFFF;
-    box-shadow: 0 6px 18px rgba(28, 187, 255, 0.45);
 }
 
 .about-note {
