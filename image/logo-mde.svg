@@ -19,7 +19,6 @@
 
       .cls-2 {
         stroke-miterlimit: 10;
-        stroke-width: .5px;
       }
 
       .cls-2, .cls-4 {
