@@ -1386,21 +1386,38 @@ Footer
 }
 
 .footer-logo {
-    margin: 0 auto 40px;
+    margin: 0 auto 24px;
 }
 
 .footer-logo img {
-    height: 80px;
+    height: 96px;
     width: auto;
     object-fit: contain;
+    margin: 0 auto;
 }
 
 .footer-links {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 16px 48px;
     margin-bottom: 24px;
+}
+
+/* 1番目（左）：中央のリンクに向かって右寄せにする */
+.footer-links li:nth-child(1) {
+    text-align: right;
+}
+
+/* 2番目（中央）：ど真ん中に配置 */
+.footer-links li:nth-child(2) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* 3番目（右）：中央のリンクから同じ間隔で左寄せにする */
+.footer-links li:nth-child(3) {
+    text-align: left;
 }
 
 .footer-links a {
@@ -1418,13 +1435,11 @@ Footer
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
     color: rgba(255, 255, 255, 0.85);
+    text-align: center;
 }
 
 /* ==========================================================================
    スクロール連動アニメーション（Scroll Reveal）
-   ========================================================================== */
-/* ==========================================================================
-   スクロール連動アニメーション（Scroll Reveal・初回カクつき解消版）
    ========================================================================== */
 .reveal-up {
     opacity: 0;
@@ -1674,9 +1689,15 @@ Responsive Design
     }
 
     .footer-links {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: 1fr;
         gap: 14px;
+        text-align: center;
+    }
+
+    .footer-links li:nth-child(1),
+    .footer-links li:nth-child(2),
+    .footer-links li:nth-child(3) {
+        text-align: center;
     }
 }
 
